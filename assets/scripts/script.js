@@ -44,7 +44,7 @@
                 }, 800)
             } catch (e) {}
             setTimeout(function () {
-                l[0].style = "visibility: initial !important;";
+                l[0].style = "display: block;";
                 btn.style = "margin-top: 135px";
                 btn.textContent = "Continue";
             }, 1100);
