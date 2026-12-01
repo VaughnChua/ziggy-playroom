@@ -31,18 +31,23 @@
         btn = document.getElementById("openBtn"),
         v = document.getElementById("vid"),
         m = document.getElementById("mute");
+        l = document.getElementsByClassName("letter");
     btn.addEventListener("click", function () {
         if (!opened) {
             opened = true;
             scene.classList.add("open");
             btn.classList.remove("pulse");
             try {
-                var p = v.play();
-                if (p && p.catch) p.catch(function () {});
+                setTimeout(()=> {
+                    var p = v.play();
+                    if (p && p.catch) p.catch(function () {});
+                }, 800)
             } catch (e) {}
             setTimeout(function () {
+                l[0].style = "visibility: initial !important;";
+                btn.style = "margin-top: 135px";
                 btn.textContent = "Continue";
-            }, 1800);
+            }, 1100);
         } else {
             v.pause();
             location.hash = "invite";
